@@ -5,7 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test</title>
 </head>
+
 <body>
     <h1>Test Github Project</h1>
+  <script>
+    fetch("https://pokeapi.co/api/v2/pokemon/squirtle")
+        .then(response => response.json())
+        .then(pokemon => {
+            let type = pokemon.types[0].type.name;
+
+            if (type === "water") {
+                console.log("%c" + type, "color: blue");
+            }
+            else if (type === "fire") {
+                console.log("%c" + type, "color: orange");
+            }
+            else {
+                console.log(type);
+            }
+        });
+</script>
 </body>
 </html>
